@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Oncology commercial hub — SharePoint demo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css" />
+<style>
+:root{
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f5f4f2;
+  --color-background-tertiary:#f3f2f1;
+  --color-text-primary:#1b1a19;
+  --color-text-secondary:#605e5c;
+  --color-text-tertiary:#8a8886;
+  --color-border-tertiary:#edebe9;
+  --color-border-secondary:#d2d0ce;
+  --color-text-info:#0f6cbd;
+  --color-background-info:#eff6fc;
+  --color-text-success:#107c10;
+  --color-background-success:#dff6dd;
+  --color-text-warning:#835c00;
+  --color-background-warning:#fff4ce;
+  --color-text-danger:#a4262c;
+  --color-background-danger:#fde7e9;
+  --border-radius-md:8px;
+  --border-radius-lg:12px;
+  --font-sans:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --color-background-primary:#2d2c2c;
+    --color-background-secondary:#252423;
+    --color-background-tertiary:#1b1a19;
+    --color-text-primary:#f3f2f1;
+    --color-text-secondary:#c8c6c4;
+    --color-text-tertiary:#a19f9d;
+    --color-border-tertiary:rgba(255,255,255,0.09);
+    --color-border-secondary:rgba(255,255,255,0.16);
+    --color-text-info:#4fa3e8;
+    --color-background-info:#0b2a40;
+    --color-text-success:#6ccb5f;
+    --color-background-success:#133a13;
+    --color-text-warning:#f0c869;
+    --color-background-warning:#3a2e07;
+    --color-text-danger:#f1707b;
+    --color-background-danger:#3a1417;
+  }
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-background-tertiary);color:var(--color-text-primary);font-family:var(--font-sans);padding:24px}
+.page-wrap{max-width:1080px;margin:0 auto}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.sp-frame{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;font-family:var(--font-sans)}
+.sp-suite{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-secondary)}
+.sp-navbar{display:flex;gap:2px;padding:0 12px;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);flex-wrap:wrap}
+.sp-navbar button{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;padding:11px 11px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-radius:0;font-family:inherit}
+.sp-navbar button.active{color:var(--color-text-primary);border-bottom-color:var(--color-text-info);font-weight:500}
+.sp-canvas{padding:16px;background:var(--color-background-tertiary)}
+.sp-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px}
+.sp-wpt{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin:0 0 10px}
+.sp-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-secondary)}
+.sp-chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:var(--border-radius-md);line-height:1.5}
+.sp-cell{min-height:56px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:5px;font-size:11px;color:var(--color-text-tertiary)}
+.sp-frow{display:flex;align-items:center;gap:8px;padding:9px 6px;border-top:0.5px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-primary)}
+.sp-metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px}
+.sp-tile{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;cursor:pointer}
+.sp-tile:hover{border-color:var(--color-border-secondary)}
+
+#sp-pages > [data-page]{display:none}
+#sp-pages > [data-page]:first-child{display:block}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+<h2 class="sr-only">Mockup of a SharePoint team hub with four pages: home landing page, deadlines calendar, sales data library, and an embedded Power BI reports page.</h2>
+
+<div class="sp-frame">
+
+  <!-- Suite bar -->
+  <div class="sp-suite">
+    <i class="ti ti-layout-grid" style="font-size:18px" aria-hidden="true"></i>
+    <span style="font-weight:500;color:var(--color-text-primary)">Oncology commercial hub</span>
+    <div style="flex:1"></div>
+    <span class="sp-pill" style="padding:5px 10px"><i class="ti ti-search" aria-hidden="true"></i> Search this site</span>
+    <i class="ti ti-bell" style="font-size:17px" aria-hidden="true"></i>
+    <i class="ti ti-settings" style="font-size:17px" aria-hidden="true"></i>
+    <span style="width:26px;height:26px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:500">MR</span>
+  </div>
+
+  <!-- Site header -->
+  <div style="display:flex;align-items:center;gap:11px;padding:13px 14px;background:var(--color-background-primary)">
+    <div style="width:38px;height:38px;border-radius:var(--border-radius-md);background:var(--color-background-info);color:var(--color-text-info);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px">OC</div>
+    <div>
+      <div style="font-size:16px;font-weight:500;color:var(--color-text-primary)">Oncology commercial hub</div>
+      <div style="font-size:12px;color:var(--color-text-tertiary)">Global business strategy &amp; analytics</div>
+    </div>
+    <div style="flex:1"></div>
+    <span class="sp-pill"><i class="ti ti-star" aria-hidden="true"></i> Following</span>
+    <span class="sp-pill"><i class="ti ti-share" aria-hidden="true"></i> Share</span>
+  </div>
+
+  <!-- Site navigation -->
+  <div class="sp-navbar" id="sp-nav-bar">
+    <button data-tab="home"><i class="ti ti-home" style="font-size:15px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i>Home</button>
+    <button data-tab="deadlines"><i class="ti ti-calendar" style="font-size:15px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i>Deadlines &amp; calendar</button>
+    <button data-tab="library"><i class="ti ti-folder" style="font-size:15px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i>Sales data library</button>
+    <button data-tab="reports"><i class="ti ti-chart-bar" style="font-size:15px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i>Reports &amp; dashboards</button>
+  </div>
+
+  <div id="sp-pages">
+
+    <!-- ===== HOME ===== -->
+    <section data-page="home" class="sp-canvas">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px">
+        <div class="sp-tile" data-goto="library">
+          <i class="ti ti-database" style="font-size:22px;color:var(--color-text-info)" aria-hidden="true"></i>
+          <div style="font-size:14px;font-weight:500;margin-top:8px;color:var(--color-text-primary)">Sales data library</div>
+          <div style="font-size:12px;color:var(--color-text-secondary)">One place for every file</div>
+        </div>
+        <div class="sp-tile" data-goto="reports">
+          <i class="ti ti-chart-bar" style="font-size:22px;color:var(--color-text-info)" aria-hidden="true"></i>
+          <div style="font-size:14px;font-weight:500;margin-top:8px;color:var(--color-text-primary)">Reports &amp; dashboards</div>
+          <div style="font-size:12px;color:var(--color-text-secondary)">Live leadership views</div>
+        </div>
+        <div class="sp-tile" data-goto="deadlines">
+          <i class="ti ti-calendar" style="font-size:22px;color:var(--color-text-info)" aria-hidden="true"></i>
+          <div style="font-size:14px;font-weight:500;margin-top:8px;color:var(--color-text-primary)">Deadlines &amp; calendar</div>
+          <div style="font-size:12px;color:var(--color-text-secondary)">Never miss a date</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px">
+        <div class="sp-card">
+          <div class="sp-wpt">News</div>
+          <div style="display:flex;gap:10px;padding-bottom:12px;border-bottom:0.5px solid var(--color-border-tertiary)">
+            <div style="width:54px;height:48px;border-radius:var(--border-radius-md);background:var(--color-background-info);flex-shrink:0;display:flex;align-items:center;justify-content:center"><i class="ti ti-refresh" style="color:var(--color-text-info);font-size:18px" aria-hidden="true"></i></div>
+            <div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Q2 sales data refreshed in the library</div><div style="font-size:12px;color:var(--color-text-tertiary)">Strategy team · Jun 2</div></div>
+          </div>
+          <div style="display:flex;gap:10px;padding-top:12px">
+            <div style="width:54px;height:48px;border-radius:var(--border-radius-md);background:var(--color-background-success);flex-shrink:0;display:flex;align-items:center;justify-content:center"><i class="ti ti-chart-dots" style="color:var(--color-text-success);font-size:18px" aria-hidden="true"></i></div>
+            <div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">New leadership dashboard now live</div><div style="font-size:12px;color:var(--color-text-tertiary)">Strategy team · May 30</div></div>
+          </div>
+        </div>
+
+        <div class="sp-card">
+          <div class="sp-wpt">Upcoming deadlines</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+            <div style="text-align:center;width:38px"><div style="font-size:10px;color:var(--color-text-tertiary)">JUN</div><div style="font-size:16px;font-weight:500;color:var(--color-text-primary)">5</div></div>
+            <div style="font-size:12px;color:var(--color-text-primary)">Forecast submission due</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0">
+            <div style="text-align:center;width:38px"><div style="font-size:10px;color:var(--color-text-tertiary)">JUN</div><div style="font-size:16px;font-weight:500;color:var(--color-text-primary)">10</div></div>
+            <div style="font-size:12px;color:var(--color-text-primary)">Q2 brand review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sp-card" style="margin-top:14px">
+        <div class="sp-wpt">Quick links</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="sp-pill"><i class="ti ti-file-text" aria-hidden="true"></i> Brand plans</span>
+          <span class="sp-pill"><i class="ti ti-table" aria-hidden="true"></i> Forecast model</span>
+          <span class="sp-pill"><i class="ti ti-map-pin" aria-hidden="true"></i> Field reports</span>
+          <span class="sp-pill"><i class="ti ti-help" aria-hidden="true"></i> How-to &amp; FAQ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DEADLINES & CALENDAR ===== -->
+    <section data-page="deadlines" class="sp-canvas">
+      <div class="sp-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <span class="sp-pill"><i class="ti ti-plus" aria-hidden="true"></i> New event</span>
+          <span class="sp-pill"><i class="ti ti-calendar" aria-hidden="true"></i> Calendar</span>
+          <span class="sp-pill" style="opacity:.6"><i class="ti ti-list" aria-hidden="true"></i> List</span>
+          <div style="flex:1"></div>
+          <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">June 2026</span>
+        </div>
+        <div style="display:flex;gap:14px;font-size:11px;color:var(--color-text-secondary);margin-bottom:10px;flex-wrap:wrap">
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--color-text-danger);vertical-align:1px"></span> Deadline</span>
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--color-text-info);vertical-align:1px"></span> Meeting</span>
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--color-text-success);vertical-align:1px"></span> Data refresh</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:10px;color:var(--color-text-tertiary);margin-bottom:4px;text-align:center">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+          <div class="sp-cell" style="opacity:.45">31</div>
+          <div class="sp-cell">1</div>
+          <div class="sp-cell" style="border-color:var(--color-text-info)">2<div class="sp-chip" style="background:var(--color-background-success);color:var(--color-text-success);margin-top:3px">Data cutoff</div></div>
+          <div class="sp-cell">3</div>
+          <div class="sp-cell">4</div>
+          <div class="sp-cell">5<div class="sp-chip" style="background:var(--color-background-danger);color:var(--color-text-danger);margin-top:3px">Forecast due</div></div>
+          <div class="sp-cell">6</div>
+
+          <div class="sp-cell">7</div>
+          <div class="sp-cell">8</div>
+          <div class="sp-cell">9</div>
+          <div class="sp-cell">10<div class="sp-chip" style="background:var(--color-background-info);color:var(--color-text-info);margin-top:3px">Brand review</div></div>
+          <div class="sp-cell">11</div>
+          <div class="sp-cell">12</div>
+          <div class="sp-cell">13</div>
+
+          <div class="sp-cell">14</div>
+          <div class="sp-cell">15</div>
+          <div class="sp-cell">16</div>
+          <div class="sp-cell">17<div class="sp-chip" style="background:var(--color-background-info);color:var(--color-text-info);margin-top:3px">Readout</div></div>
+          <div class="sp-cell">18</div>
+          <div class="sp-cell">19</div>
+          <div class="sp-cell">20</div>
+
+          <div class="sp-cell">21</div>
+          <div class="sp-cell">22</div>
+          <div class="sp-cell">23</div>
+          <div class="sp-cell">24<div class="sp-chip" style="background:var(--color-background-danger);color:var(--color-text-danger);margin-top:3px">Adv board</div></div>
+          <div class="sp-cell">25</div>
+          <div class="sp-cell">26</div>
+          <div class="sp-cell">27</div>
+
+          <div class="sp-cell">28</div>
+          <div class="sp-cell">29</div>
+          <div class="sp-cell">30<div class="sp-chip" style="background:var(--color-background-success);color:var(--color-text-success);margin-top:3px">Q2 upload</div></div>
+          <div class="sp-cell" style="opacity:.45">1</div>
+          <div class="sp-cell" style="opacity:.45">2</div>
+          <div class="sp-cell" style="opacity:.45">3</div>
+          <div class="sp-cell" style="opacity:.45">4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SALES DATA LIBRARY ===== -->
+    <section data-page="library" class="sp-canvas">
+      <div class="sp-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <span class="sp-pill"><i class="ti ti-plus" aria-hidden="true"></i> New</span>
+          <span class="sp-pill"><i class="ti ti-upload" aria-hidden="true"></i> Upload</span>
+          <span class="sp-pill"><i class="ti ti-refresh" aria-hidden="true"></i> Sync</span>
+          <span class="sp-pill"><i class="ti ti-table-export" aria-hidden="true"></i> Export to Excel</span>
+          <div style="flex:1"></div>
+          <span class="sp-pill"><i class="ti ti-layout-list" aria-hidden="true"></i> Grouped by quarter <i class="ti ti-chevron-down" aria-hidden="true"></i></span>
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;table-layout:fixed">
+          <thead><tr style="font-size:11px;color:var(--color-text-tertiary);text-align:left">
+            <th style="width:44%;padding:0 6px 6px;font-weight:400">Name</th>
+            <th style="width:16%;padding:0 6px 6px;font-weight:400">Region</th>
+            <th style="width:16%;padding:0 6px 6px;font-weight:400">Quarter</th>
+            <th style="width:24%;padding:0 6px 6px;font-weight:400">Modified</th>
+          </tr></thead>
+        </table>
+
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 8px;font-size:12px;color:var(--color-text-secondary);margin:4px 0"><i class="ti ti-chevron-down" aria-hidden="true"></i> Q2 2026 <span style="color:var(--color-text-tertiary)">(5)</span></div>
+        <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px">
+          <tr class="sp-frow"><td style="width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><i class="ti ti-file-spreadsheet" style="color:var(--color-text-success);margin-right:6px" aria-hidden="true"></i>US oncology sales.xlsx</td><td style="width:16%;color:var(--color-text-secondary)">US</td><td style="width:16%;color:var(--color-text-secondary)">Q2 2026</td><td style="width:24%;color:var(--color-text-secondary)">Jun 2</td></tr>
+          <tr class="sp-frow"><td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><i class="ti ti-file-spreadsheet" style="color:var(--color-text-success);margin-right:6px" aria-hidden="true"></i>EU brand performance.xlsx</td><td style="color:var(--color-text-secondary)">EU</td><td style="color:var(--color-text-secondary)">Q2 2026</td><td style="color:var(--color-text-secondary)">Jun 1</td></tr>
+          <tr class="sp-frow"><td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><i class="ti ti-file-spreadsheet" style="color:var(--color-text-success);margin-right:6px" aria-hidden="true"></i>National account tracker.xlsx</td><td style="color:var(--color-text-secondary)">US</td><td style="color:var(--color-text-secondary)">Q2 2026</td><td style="color:var(--color-text-secondary)">May 30</td></tr>
+          <tr class="sp-frow"><td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><i class="ti ti-presentation" style="color:var(--color-text-warning);margin-right:6px" aria-hidden="true"></i>Q2 brand review deck.pptx</td><td style="color:var(--color-text-secondary)">Global</td><td style="color:var(--color-text-secondary)">Q2 2026</td><td style="color:var(--color-text-secondary)">May 29</td></tr>
+        </table>
+
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 8px;font-size:12px;color:var(--color-text-secondary);margin:10px 0 0"><i class="ti ti-chevron-right" aria-hidden="true"></i> Q1 2026 <span style="color:var(--color-text-tertiary)">(8)</span></div>
+        <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px">
+          <tr class="sp-frow"><td style="width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><i class="ti ti-file-spreadsheet" style="color:var(--color-text-success);margin-right:6px" aria-hidden="true"></i>APAC sales summary.xlsx</td><td style="width:16%;color:var(--color-text-secondary)">APAC</td><td style="width:16%;color:var(--color-text-secondary)">Q1 2026</td><td style="width:24%;color:var(--color-text-secondary)">Mar 31</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== REPORTS & DASHBOARDS (Power BI embed) ===== -->
+    <section data-page="reports" class="sp-canvas">
+      <div class="sp-card" style="padding:0;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)">
+          <i class="ti ti-chart-pie" style="color:var(--color-text-warning);font-size:17px" aria-hidden="true"></i>
+          <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Power BI</span>
+          <span style="font-size:12px;color:var(--color-text-tertiary)">· Q2 commercial performance</span>
+          <div style="flex:1"></div>
+          <i class="ti ti-refresh" style="font-size:15px;color:var(--color-text-secondary)" aria-hidden="true"></i>
+          <i class="ti ti-maximize" style="font-size:15px;color:var(--color-text-secondary)" aria-hidden="true"></i>
+        </div>
+
+        <div style="padding:14px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+            <span class="sp-pill">Region: All <i class="ti ti-chevron-down" aria-hidden="true"></i></span>
+            <span class="sp-pill">Brand: All <i class="ti ti-chevron-down" aria-hidden="true"></i></span>
+            <span class="sp-pill">Quarter: Q2 2026 <i class="ti ti-chevron-down" aria-hidden="true"></i></span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:14px">
+            <div class="sp-metric"><div style="font-size:12px;color:var(--color-text-secondary)">Total sales</div><div style="font-size:22px;font-weight:500;color:var(--color-text-primary)">$48.2M</div></div>
+            <div class="sp-metric"><div style="font-size:12px;color:var(--color-text-secondary)">vs forecast</div><div style="font-size:22px;font-weight:500;color:var(--color-text-success)">+6.4%</div></div>
+            <div class="sp-metric"><div style="font-size:12px;color:var(--color-text-secondary)">YoY growth</div><div style="font-size:22px;font-weight:500;color:var(--color-text-success)">+12.0%</div></div>
+            <div class="sp-metric"><div style="font-size:12px;color:var(--color-text-secondary)">Market share</div><div style="font-size:22px;font-weight:500;color:var(--color-text-primary)">23.1%</div></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px">
+            <div>
+              <div class="sp-wpt">Sales by region ($M)</div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-size:12px">
+                <div><div style="display:flex;justify-content:space-between;color:var(--color-text-secondary)"><span>US</span><span>22.4</span></div><div style="height:10px;border-radius:4px;background:var(--color-text-info);width:100%"></div></div>
+                <div><div style="display:flex;justify-content:space-between;color:var(--color-text-secondary)"><span>EU</span><span>13.1</span></div><div style="height:10px;border-radius:4px;background:var(--color-text-info);width:58%"></div></div>
+                <div><div style="display:flex;justify-content:space-between;color:var(--color-text-secondary)"><span>APAC</span><span>8.9</span></div><div style="height:10px;border-radius:4px;background:var(--color-text-info);width:40%"></div></div>
+                <div><div style="display:flex;justify-content:space-between;color:var(--color-text-secondary)"><span>LATAM</span><span>3.8</span></div><div style="height:10px;border-radius:4px;background:var(--color-text-info);width:17%"></div></div>
+              </div>
+            </div>
+            <div>
+              <div class="sp-wpt">Quarterly trend</div>
+              <svg viewBox="0 0 260 120" role="img" style="width:100%;height:auto"><title>Quarterly sales trend rising over five quarters</title>
+                <polyline points="10,90 70,80 130,66 190,50 240,30" fill="none" stroke="var(--color-text-success)" stroke-width="2.5"/>
+                <circle cx="10" cy="90" r="3.5" fill="var(--color-text-success)"/>
+                <circle cx="70" cy="80" r="3.5" fill="var(--color-text-success)"/>
+                <circle cx="130" cy="66" r="3.5" fill="var(--color-text-success)"/>
+                <circle cx="190" cy="50" r="3.5" fill="var(--color-text-success)"/>
+                <circle cx="240" cy="30" r="3.5" fill="var(--color-text-success)"/>
+                <text x="10" y="112" font-size="9" fill="var(--color-text-tertiary)">Q2'25</text>
+                <text x="210" y="112" font-size="9" fill="var(--color-text-tertiary)">Q2'26</text>
+              </svg>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;align-items:center;gap:8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:9px 12px;color:var(--color-text-tertiary);font-size:13px">
+            <i class="ti ti-sparkles" style="color:var(--color-text-info)" aria-hidden="true"></i> Ask a question about this data…
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  var pages=document.querySelectorAll('#sp-pages [data-page]');
+  var tabs=document.querySelectorAll('#sp-nav-bar [data-tab]');
+  function show(name){
+    pages.forEach(function(p){p.style.display=p.getAttribute('data-page')===name?'block':'none';});
+    tabs.forEach(function(t){t.classList.toggle('active',t.getAttribute('data-tab')===name);});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-tab'));});});
+  document.querySelectorAll('[data-goto]').forEach(function(g){g.addEventListener('click',function(){show(g.getAttribute('data-goto'));});});
+  show('home');
+})();
+</script>
+</body>
+</html>
